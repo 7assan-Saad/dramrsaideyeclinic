@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 208 100% 97%;
+    --foreground: 210 10% 23%;
+    --card: 208 100% 97%;
+    --card-foreground: 210 10% 23%;
+    --popover: 208 100% 97%;
+    --popover-foreground: 210 10% 23%;
+    --primary: 205 100% 33.9%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 188 85.7% 53.3%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 210 10% 23%;
+    --white: #fff;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 208 95% 21%;
+    --radius: 0.5rem;
+    --font-headline: var(--font-headline-en); /* Playfair Display */
+    --font-body: var(--font-body-en);         /* PT Sans */
+    --line-height-base: 1.5;
+    --line-height-heading: 1.1;
+  }
+ 
+  .dark {
+    --background: 218 78% 13%;
+    --foreground: 210 40% 98%;
+    --card: 219 83% 16%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 20% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 205 100% 33.9%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 188 85.7% 53.3%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 208 95% 31%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+@layer components {
+  .container-section {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .bg-gradient {
+    @apply bg-gradient-to-r from-secondary to-primary text-white
+  }
+}
+
+.headline {
+  @apply font-headline text-center text-3xl md:text-4xl font-bold mx-auto max-w-72 md:max-w-max bg-clip-text text-transparent bg-gradient-to-r from-secondary to-primary to-80%
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* start scrollbar */
+/* width */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: hsl(205 100% 33.9%);
+  border-radius: 5px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(218 78% 13%);
+}
+/* end scrollbar */
+
+.bg-primary-special {
+  background-color: hsl(205 100% 33.9%);
+}
+
+.bg-dark {
+  background-color: hsl(218 78% 13%);
+}
+
+[lang="ar"] {
+  --font-headline: var(--font-body-ar);     /* Tajawal */
+  --font-body: var(--font-body-ar);         /* Tajawal */
+  --line-height-base: 1.6;
+  --line-height-heading: 1.4;
+}
+
+body {
+  line-height: var(--line-height-base)!important ;
+}
+
+h1, h2, h3, h4, h5, h6,
+.heading, .font-headline {
+  line-height: var(--line-height-heading)!important;
+}
+
+.swiper-pagination-bullet {
+  background-color: var(--white) !important;
+  transition: background-color 0.3s ease-in-out;
+  opacity: 0.6;
+}
+.swiper-pagination-bullet-active {
+  background-color: var(--white) !important;
+  opacity: 1;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--white) !important;
+  transition: color 0.3s ease-in-out;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover,
+.swiper-pagination-bullet:hover {
+  opacity:.8
+}
+
+/* إخفاء أزرار التنقل بشكل افتراضي (على جميع الشاشات) */
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
+
+/* إظهارها فقط على الشاشات الكبيرة (lg: 1024px فأكبر) */
+@media (min-width: 1024px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: flex !important;
+  }
+}
+
+.counter-number {
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}

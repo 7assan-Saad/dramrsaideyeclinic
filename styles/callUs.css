@@ -1,0 +1,92 @@
+
+.call-us {
+  position: fixed;
+  /* width: 60px; */
+  height: 125px;
+  right: 50px;
+  bottom: 201px;
+  z-index: 1490;
+  transition: .3s all ease-in-out;
+  transform: translateY(59%);
+}
+
+.call-us .call, .call-us .whats, .call-us .share-icon {
+  width: 60px;
+  height: 60px;
+  background-color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.call { background: url(/phone.svg) no-repeat center center/60%; }
+
+.whats { background: url(/whats-logo.svg) no-repeat center center/60%; }
+
+.share-icon {
+  background: url(/share.svg) no-repeat center center/70%;
+}
+
+.close-icon {
+  background: url(/close-icon.svg) no-repeat center center/60%;
+}
+
+.call, .whats, .share-icon, .close-icon { transition: .3s all ease-in-out; }
+
+.social-media {
+  position: absolute;
+  right: 75px;
+  top: -135px;
+}
+
+.social-media .social-item {
+  height: 40px;
+  background-color: #fff;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 15px #69778452;
+  cursor: pointer;
+  user-select: none;
+}
+
+.social-media .social-item {
+  width: 130px;
+}
+
+@media (max-width: 820px) {
+  .call-us {
+    right: 30px;
+    bottom: 111px;
+  }
+  .call-us .call, .call-us .whats, .call-us .share-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .call-us .call img, .call-us .whats img {
+    margin-top: 8px;
+  }
+  .calls-company, .social-media {
+    right: 55px;
+  }
+  .calls-company .company-item {
+    width: 100px;
+    height: 35px;
+    font-size: 14px;
+    padding: 10px 0px 12px 0px;
+  }
+  .social-media {
+    top: -125px;
+  }
+
+  .social-media .social-item {
+    width: 120px;
+    height: 35px;
+    font-size: 14px !important;
+    padding: 15px 0px 15px 0px !important;
+  }
+
+  .social-media .social-item .copy-link span {
+    font-size: 14px !important;
+  }
+}
